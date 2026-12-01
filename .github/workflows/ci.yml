@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm pack --dry-run
+
+  strapi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the playground Strapi app
+        working-directory: playground
+        run: npm install --no-audit --no-fund
+      - name: Build the admin panel with the plugin
+        working-directory: playground
+        run: |
+          ../scripts/sync-playground.sh
+          cp .env.example .env
+          npm run build
+          test -f build/index.html

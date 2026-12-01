@@ -1,0 +1,5 @@
+{
+  "collectionName": "components_blocks_rich_texts",
+  "info": { "displayName": "Rich text", "icon": "align-left" },
+  "attributes": { "body": { "type": "blocks" } }
+}

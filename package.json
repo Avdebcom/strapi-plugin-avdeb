@@ -1,0 +1,106 @@
+{
+	"name": "strapi-plugin-avdeb",
+	"version": "0.1.0",
+	"description": "AVDEB products in Strapi 5: custom fields for product grids, carousels, featured products and buttons with a live preview, rendered HTML in your API and your affiliate referral code on every link",
+	"type": "module",
+	"license": "MIT",
+	"homepage": "https://avdeb.com/developers/#strapi",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Avdebcom/strapi-plugin-avdeb.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Avdebcom/strapi-plugin-avdeb/issues"
+	},
+	"author": {
+		"name": "AVDEB",
+		"url": "https://avdeb.com/developers/"
+	},
+	"keywords": [
+		"strapi",
+		"strapi-plugin",
+		"strapi-v5",
+		"custom-field",
+		"affiliate",
+		"affiliate-links",
+		"products",
+		"product-embed",
+		"carousel",
+		"avdeb"
+	],
+	"strapi": {
+		"kind": "plugin",
+		"name": "avdeb",
+		"displayName": "AVDEB Products",
+		"description": "Affiliate product grids, carousels, featured products and buttons as custom fields, with a live preview and your referral code on every link."
+	},
+	"sideEffects": [
+		"*.css"
+	],
+	"exports": {
+		"./strapi-admin": {
+			"source": "./admin/index.js",
+			"default": "./admin/index.js"
+		},
+		"./strapi-server": {
+			"source": "./server/index.js",
+			"default": "./server/index.js"
+		},
+		"./render": {
+			"types": "./types/render.d.ts",
+			"default": "./src/render.js"
+		},
+		"./react": {
+			"types": "./types/react.d.ts",
+			"default": "./src/react.js"
+		},
+		"./avdeb.css": "./assets/avdeb.css",
+		"./avdeb.js": "./assets/avdeb.js",
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"admin",
+		"server",
+		"src",
+		"assets",
+		"types/*.d.ts",
+		"README.md",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"engines": {
+		"node": ">=20.19"
+	},
+	"peerDependencies": {
+		"@strapi/design-system": "^2",
+		"@strapi/icons": "^2",
+		"@strapi/strapi": "^5",
+		"react": "^18 || ^19"
+	},
+	"peerDependenciesMeta": {
+		"@strapi/design-system": {
+			"optional": true
+		},
+		"@strapi/icons": {
+			"optional": true
+		},
+		"@strapi/strapi": {
+			"optional": true
+		},
+		"react": {
+			"optional": true
+		}
+	},
+	"scripts": {
+		"build:css": "node scripts/build-css.mjs",
+		"test": "node --test tests/*.test.js",
+		"typecheck": "tsc -p types/tsconfig.json",
+		"dev": "cd playground && npm run develop"
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.0",
+		"react": "^19.2.4",
+		"react-dom": "^19.2.4",
+		"typescript": "^5.9.3"
+	}
+}

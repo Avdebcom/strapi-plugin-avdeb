@@ -1,0 +1,5 @@
+{
+  "collectionName": "components_blocks_avdeb_products",
+  "info": { "displayName": "AVDEB products", "icon": "store" },
+  "attributes": { "products": { "type": "json", "customField": "plugin::avdeb.products" } }
+}

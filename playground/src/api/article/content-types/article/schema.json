@@ -1,0 +1,14 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": { "singularName": "article", "pluralName": "articles", "displayName": "Article" },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "body": { "type": "blocks" },
+    "products": { "type": "json", "customField": "plugin::avdeb.products" },
+    "featured": { "type": "json", "customField": "plugin::avdeb.product" },
+    "shopButton": { "type": "json", "customField": "plugin::avdeb.button" },
+    "sections": { "type": "dynamiczone", "components": ["blocks.rich-text", "blocks.avdeb-products"] }
+  }
+}
